@@ -12,33 +12,58 @@ jobs:
     name: test
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: hypercube-ratelimiter-memory
+
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: hypercube-ratelimiter-memory
+      - uses: actions/checkout@v7
+        with:
+          repository: go-hypercube/go-hypercube
+          ref: main
+          path: go-hypercube
       - uses: actions/setup-go@v7
         with:
-          go-version-file: "./go.mod"
-          ache-dependency-path: "./go.mod"
+          go-version-file: "./hypercube-ratelimiter-memory/go.mod"
+          # This adapter has no external dependencies; use its sibling core lockfile.
+          cache-dependency-path: "./go-hypercube/go.sum"
           cache: true
 
       - name: Download dependencies
         run: go mod download
 
       - name: Run tests with race
-        run: go test -race ./...
+        run: go test -race -count=1 -timeout=5m -v ./...
 
   lint:
     name: lint
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: hypercube-ratelimiter-memory
+
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: hypercube-ratelimiter-memory
+      - uses: actions/checkout@v7
+        with:
+          repository: go-hypercube/go-hypercube
+          ref: main
+          path: go-hypercube
       - uses: actions/setup-go@v7
         with:
-          go-version-file: "./go.mod"
-          ache-dependency-path: "./go.mod"
+          go-version-file: "./hypercube-ratelimiter-memory/go.mod"
+          # This adapter has no external dependencies; use its sibling core lockfile.
+          cache-dependency-path: "./go-hypercube/go.sum"
           cache: true
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
           version: latest
+          working-directory: hypercube-ratelimiter-memory

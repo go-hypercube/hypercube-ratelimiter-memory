@@ -3,12 +3,13 @@ package memory
 import (
 	"context"
 	"errors"
-	rl "github.com/go-hypercube/go-hypercube/ratelimiter"
-	"github.com/go-hypercube/go-hypercube/ratelimiter/ratelimitertest"
 	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
+
+	rl "github.com/go-hypercube/go-hypercube/ratelimiter"
+	"github.com/go-hypercube/go-hypercube/ratelimiter/ratelimitertest"
 )
 
 func TestConcurrency(t *testing.T) {
@@ -63,6 +64,7 @@ func TestConcurrency(t *testing.T) {
 
 func TestContract(t *testing.T) {
 	ratelimitertest.Run(t, func(t *testing.T, p rl.Policy) (rl.Limiter, rl.Limiter) {
+		t.Helper()
 		l, e := New(p)
 		if e != nil {
 			t.Fatal(e)
