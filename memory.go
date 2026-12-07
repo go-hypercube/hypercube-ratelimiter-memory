@@ -3,10 +3,11 @@ package memory
 
 import (
 	"context"
-	rl "github.com/go-hypercube/go-hypercube/ratelimiter"
-	"github.com/go-hypercube/go-hypercube/ratelimiter/engine"
 	"sync"
 	"time"
+
+	rl "github.com/go-hypercube/go-hypercube/ratelimiter"
+	"github.com/go-hypercube/go-hypercube/ratelimiter/engine"
 )
 
 // Limiter owns independently namespaced in-process state.

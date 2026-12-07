@@ -18,3 +18,16 @@ The local core module replacement is for development; pin a released core versio
 before publishing this module.
 
 See [backend test commands](../go-hypercube/ratelimiter/README.md#running-the-backend-test-matrix) for the environment-variable setup. Use `-count=1` to force live checks. Unset variables skip the corresponding service; configured unreachable services fail.
+
+## Testing with CI services
+
+Keep this repository beside a `go-hypercube` checkout of `main`, as required by the local `go.mod` replacement. CI checks out both siblings for tests and lint.
+
+Run ordinary tests without service variables:
+
+```sh
+go test -race -count=1 -timeout=5m -v ./...
+make lint
+```
+
+This package needs no backend services.
